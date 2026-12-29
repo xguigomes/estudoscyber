@@ -1,0 +1,14 @@
+# Dia 03 — Fundamentos de Segurança (AAA, Risco, Firewall e Logs)
+
+- **Autenticação vs. Autorização:** Autenticação verifica identidade (ex.: MFA); autorização define o que pode ser acessado (ex.: menor privilégio).
+- **Vulnerabilidade / Ameaça / Risco:** Falha explorável / agente ou evento que explora / impacto × probabilidade.
+- **Firewall & Logs:** Conferir `Get-NetFirewallProfile`, `Get-WinEvent` (Windows) e `/var/log` (Linux).
+```[cite: 10]
+
+---
+
+## Bloco 4 — Inglês técnico (2 min de leitura)
+
+Traduza mentalmente antes de confirmar: **Least Privilege**, **Inbound/Outbound Traffic**, **Attack Surface**[cite: 10].
+
+Se quiser, cole aqui a saída do `Get-NetFirewallProfile` (ou o que você achou mais estranho nos logs) para lermos juntos — ou prefere o mini-quiz de 5 perguntas da revisão?[cite: 10]
