@@ -1,0 +1,25 @@
+# Dia 04 — Laboratórios (Prática Integrada: Portas, Processos e Firewall)
+
+**Objetivo:** Correlacionar portas em escuta, processos (PID), regras/perfis de firewall e pendências de log no Windows, registrando evidências sem ruído.
+
+---
+
+## 1. Evidências Coletadas (PowerShell — Admin)
+- **0.0.0.0:445 (TCP/SMB)** em `LISTENING` — **PID 4 (`System`)**: núcleo do Windows/serviços locais; manter escopo restrito à rede local (não encerrar o processo).
+- **0.0.0.0:135 (TCP/RPC)** em `LISTENING` — **PID 1820**: mapeamento de RPC do Windows; validar serviço com `Get-CimInstance Win32_Service -Filter "ProcessId = 1820"`.
+- **Firewall (`Get-NetFirewallProfile`)**: perfis ativos, porém com `LogBlocked: False` (sem gravação de bloqueios para investigação).
+- **Filtro de regras por grupo em inglês**: `Get-NetFirewallRule -DisplayGroup "Remote Event Log Management" , "Windows Management Instrumentation (WMI)"` não retornou regras ativas; alternativa recomendada é buscar por palavra-chave (`Event Log|WMI|RPC|DCOM`).
+
+---
+
+## 2. Teoria Consolidada (Regra de Bolso)
+- **PID** identifica o dono atual da porta/processo (pode mudar após reinício).
+- **`0.0.0.0`** indica escuta em todas as interfaces IPv4 locais (não significa, sozinho, exposição pública).
+- **Visibilidade de SOC:** sem `LogBlocked` ativo, falta evidência para separar *False Positive* de tentativa real de acesso.
+
+---
+
+## 3. Pendências / Próximo Passo
+- Confirmar o serviço exato do PID `1820` e revisar regras ativas por palavra-chave.
+- Decidir quando habilitar logs de bloqueio para estudo/auditoria.
+- Consolidar no `README.md` (em inglês) a correlação **PID + porta + permissão + log**.
