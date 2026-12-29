@@ -1,0 +1,21 @@
+# Dia 04 — Laboratórios: Triagem de Portas, Logs de Segurança e Firewall
+
+**Data:** 29/12/2026  
+**Objetivo:** Conectar a análise de rede (`netstat`) com processos/PIDs, leitura de logs de segurança do Windows (`Get-WinEvent`) e registro de bloqueios no firewall (`pfirewall.log`).
+
+---
+
+## 1. Triagem de Portas e Processos (`netstat -ano`)
+| Porta / Protocolo | Endereço | Estado | PID | Processo / Serviço | Leitura de Segurança |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `445/TCP` | `0.0.0.0:445` | `LISTENING` | `4` | `System` (SMB) | Compartilhamento do Windows em todas as interfaces IPv4. Não encerrar; garantir restrição à rede local. |
+| `135/TCP` | `0.0.0.0:135` | `LISTENING` | `1820` | RPC Endpoint Mapper | Serviço padrão de mapeamento RPC do Windows. Confirmar serviço com `Win32_Service` e validar regras de firewall. |
+
+*Nota de validação:* o filtro de serviço para o PID `1820` pode ser feito via PowerShell com `Get-CimInstance Win32_Service -Filter "ProcessId = 1820"`.
+
+---
+
+## 2. Logs de Segurança do Windows (`Get-WinEvent`)
+Comando executado (PowerShell como Administrador):
+```powershell
+Get-WinEvent -LogName Security -MaxEvents 10 | Select-Object TimeCreated, Id, LevelDisplayName, Message
