@@ -1,0 +1,28 @@
+# Dia 02 — Fundamentos de Linux (Arquivos, Permissões e Bandit)
+
+**Objetivo:** Navegar no sistema de arquivos, entender usuários/permissões (`rwx`, `chmod`, `chown`) e praticar SSH no OverTheWire: Bandit.
+
+## 1. Resumo Teórico
+- **Diretórios:** `/` (raiz), `/home` (usuários), `/etc` (configurações), `/var/log` (logs).
+- **Usuários:** `/etc/passwd` (lista pública) vs. `/etc/shadow` (hashes, acesso restrito ao `root`).
+- **Permissões:** `r=4`, `w=2`, `x=1` por bloco (Dono, Grupo, Outros).
+  - `644` (`rw-r--r--`): arquivos comuns.
+  - `755` (`rwxr-xr-x`): scripts/executáveis.
+  - `600` (`rw-------`): chaves privadas/arquivos sensíveis.
+  - Evitar `777` por abrir acesso total a todos.
+- **Conferência:** `ls -la` (visual) e `stat -c "%a %n" <arquivo>` (numérico).
+
+## 2. Comandos e Truques no Bandit (porta 2220)
+- `ssh banditX@bandit.labs.overthewire.org -p 2220` (se oscilar, testar `-4`; no `password:`, a digitação/colagem não aparece na tela).
+- `0 → 1`: `cat readme`
+- `1 → 2`: `cat ./-`
+- `2 → 3`: `cat "spaces in this filename"`
+- `3 → 4`: `cd inhere && ls -la`
+- `4 → 5`: `cd inhere && file ./*`
+
+## 3. Inglês Técnico
+- **Working Directory** (`pwd`)
+- **Root Privileges**
+- **File Permissions**
+- **Hidden File**
+- **Ownership** (`chown`)
